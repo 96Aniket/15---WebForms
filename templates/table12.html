@@ -1,0 +1,105 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<body>
+    <header class="header-container">
+
+
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 header">
+                <!-- Logo -->
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" class="logo">
+                <!-- Title -->
+                <h2 class="title">Pipeline Integrity </h2>
+
+            </div>
+        </div>
+    </header>
+    <br>
+<div class="form-container " id="page1">
+    <div class="header-row"> Pipeline Infrastructure Limited <br>
+    Major Departmental KPI </div>
+
+    <table  id="editable-table">
+      <thead>
+        <tr>
+            <thead style="background-color: rgb(190, 183, 183);">
+                <tr>
+                  <th rowspan="2">Sr.No</th>
+                  <th rowspan="2"> Objective / Activity</th>
+                  <th rowspan="2"> Parameter for Measurement</th>
+                  <th rowspan="2">Proposed targets for 2024-25 </th>
+                  <th colspan="12">Status</th>
+                  <th rowspan="2">Cumulative</th>
+                  <th rowspan="2">Frequency</th>
+                  <th rowspan="2" class="action-column" style="display: none;">Action</th>
+
+                </tr>
+                <tr>
+                  <th>Apr</th>
+                  <th>May</th>
+                  <th>Jun</th>
+                  <th>Jul</th>
+                  <th>Aug</th>
+                  <th>Sept</th>
+                  <th>Oct</th>
+                  <th>Nov</th>
+                  <th>Dec</th>
+                  <th>Jan</th>
+                  <th>Feb</th>
+                  <th>Mar</th>
+
+                </tr>
+              </thead>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td >1</td><td >Pipeline Integrity Index</td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td></tr>
+        <tr><td >2</td><td >Planning & Completion of Annual internal Audit(T4S & IMS)</td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td></tr>
+        <tr><td >3</td><td >Compliance Submission </td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td></tr>
+        <tr><td >4</td><td >Reduction of third party encroachments </td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td></tr>
+        <tr><td >5</td><td >Zero leaks and no pipeline incidents</td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td></tr>
+        <tr><td >6</td><td >Completion of PAP as per schedule and measuring effectiveness of PAP</td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td><td  ></td></tr>
+
+        <tfoot><td >Note</td><td id="generalNoteCell" colspan="20" contenteditable="true" style="text-align:left;"> will be Updated yearly <br> will be Updated Quarterly</td></tfoot>
+        
+        
+        
+      </tbody>
+    </table>
+
+
+<!-- /Modify, Save and Add row buttons-->
+<button class="modify-btn" onclick="modifyRow()">
+  <i class="fas fa-pencil-alt"></i>
+</button>
+
+
+<button class="add-row" id="addRowButton"><i class="fas fa-plus"></i></button>
+    <br style="gap: 1px;">
+
+    
+
+</div> 
+<div class="d-flex justify-content-center mt-4" style="gap: 20px; padding-bottom: 2%;">
+  <button id="btnBack" class="btn btn-secondary px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Back</button>
+  <button id="btnDraft" class="btn btn-warning px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Save to Draft</button>
+  <button id="btnNext" class="btn btn-primary px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Next</button>
+</div>
+
+</body>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="/static/javascript/table12.js"></script>
+</html>
+
+
+
+  
+
+

@@ -1,0 +1,123 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<body>
+    <header class="header-container">
+
+
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 header">
+                <!-- Logo -->
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" class="logo">
+                <!-- Title -->
+                <h2 class="title">Pipeline Integrity </h2>
+
+            </div>
+        </div>
+    </header>
+    <br>
+<div class="form-container " id="page1">
+    <div class="header-row"> Pipeline Infrastructure Limited <br>
+    Moisture and CO₂ Values (Gas Quality Report) </div>
+
+
+  
+  <table id="editable-table">
+  <thead style="background-color: rgb(190, 183, 183);">
+    <tr>
+      <th rowspan="4">Date</th>
+      <th colspan="2">CS01 CTM 1</th>
+      <th colspan="2">CS01 CTM 3</th>
+      <th colspan="2">Shell Mora</th>
+      <th colspan="2">GAIL Oduru</th>
+      <th colspan="2">ONGC Mallavaram-</th>
+      <th colspan="2">ONGC Mallavaram-</th>
+      <th colspan="2">ONGC Mallavaram-</th>
+      <th rowspan="4" class="action-col" style="display:none;">Action</th> <!-- ✅ Added -->
+    </tr>
+    <tr>
+      <th>Moisture</th><th>CO₂</th>
+      <th>Moisture</th><th>CO₂</th>
+      <th>Water Dew Point</th><th>CO₂</th>
+      <th>Water Dew Point</th><th>CO₂</th>
+      <th>Water Dew Point</th><th>CO₂</th>
+      <th>Water Dew Point</th><th>CO₂</th>
+      <th>Water Dew Point</th><th>CO₂</th>
+    </tr>
+    <tr>
+      <th>ppm</th><th>Mol%</th>
+      <th>ppm</th><th>Mol%</th>
+      <th>(°C)</th><th>Mol%</th>
+      <th>(°C)</th><th>Mol%</th>
+      <th>(°C)</th><th>Mol%</th>
+      <th>(°C)</th><th>Mol%</th>
+      <th>ppm</th><th>Mol%</th>
+    </tr>
+    <tr>
+      <th colspan="14">
+        Gas quality specifications as per NGPL Access Code    
+        Water dew pt (Degree Celsius, max): 0 °C
+        CO₂: 1.0 mol% - 6 mol % for CO₂
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for day in range(1, total_days + 1) %}
+      <tr>
+        <td>{{ day }}-{{ month }}</td>
+        <td></td><td></td>
+        <td></td><td></td>
+        <td></td><td></td>
+        <td></td><td></td>
+        <td></td><td></td>
+        <td></td><td></td>
+        <td></td><td></td>
+        <td class="action-col" style="display:none;"></td> <!-- ✅ Added -->
+      </tr>
+    {% endfor %}
+    <tr style="background-color: rgb(190, 183, 183);">
+      <td>Avg</td>
+      <td></td><td></td><td></td><td></td>
+      <td></td><td></td><td></td><td></td>
+      <td></td><td></td><td></td><td></td><td></td><td></td>
+      <td class="action-col" style="display:none;"></td> <!-- ✅ -->
+    </tr>
+    <tr style="background-color: rgb(190, 183, 183);">
+      <td>Deg C</td>
+      <td></td><td></td><td></td><td></td>
+      <td></td><td></td><td></td><td></td>
+      <td></td><td></td><td></td><td></td><td></td><td></td>
+      <td class="action-col" style="display:none;"></td> <!-- ✅ -->
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+<!-- /Modify, Save and Add row buttons-->
+<button class="modify-btn" onclick="modifyRow()">
+  <i class="fas fa-pencil-alt"></i>
+</button>
+
+    <br style="gap: 1px;">
+
+    
+
+</div> 
+<div class="d-flex justify-content-center mt-4" style="gap: 20px; padding-bottom: 3%;">
+  <button id="btnBack" class="btn btn-secondary px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Back</button>
+  <button id="btnDraft" class="btn btn-warning px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Save to Draft</button>
+  <button id="btnNext" class="btn btn-primary px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Next</button>
+</div>
+
+</body>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="/static/javascript/table14.js"></script>
+</html>

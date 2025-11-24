@@ -1,0 +1,589 @@
+.smallbox {
+    border-radius: 2px;
+    position: relative;
+    display: block;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.smallbox>.inner {
+    padding: 10px;
+}
+
+.smallbox>.smallbox-footer {
+    position: relative;
+    text-align: center;
+    padding: 3px 0;
+    color: #fff;
+    color: rgba(255, 255, 255, 0.8);
+    display: block;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+}
+
+.smallbox>.smallbox-footer:hover {
+    color: #fff;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.smallbox h3 {
+    font-size: 38px;
+    font-weight: bold;
+    margin: 0 0 10px 0;
+    white-space: nowrap;
+    padding: 0;
+}
+
+.smallbox p {
+    font-size: 15px;
+}
+
+.smallbox p>small {
+    display: block;
+    color: #f9f9f9;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.smallbox h3,
+.smallbox p {
+    z-index: 5;
+}
+
+.smallbox>.smallboxfooter {
+    position: relative;
+    padding: 3px 2px 0 5px;
+    color: white;
+    display: block;
+    z-index: 10;
+    font-size: 18px;
+    background: rgba(0, 0, 0, 0.37);
+    text-decoration: none;
+}
+
+
+/* .smallbox > .smallboxfooter:hover {
+    color: rgb(25, 151, 201);
+    background: rgba(0, 0, 0, 0.15);
+  } */
+
+.costLabel {
+    position: relative;
+    margin: 5px 5px;
+}
+
+.input {
+    width: 45px;
+    border-radius: 2px;
+    color: black;
+    margin: 5px;
+    border: 1px solid;
+    text-align: center;
+}
+
+.smallbox .icon {
+    -webkit-transition: all 0.3s linear;
+    -o-transition: all 0.3s linear;
+    transition: all 0.3s linear;
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    z-index: 0;
+    font-size: 50px;
+    color: rgba(0, 0, 0, 0.15);
+}
+
+.smallbox .icon>img {
+    height: 50px;
+    width: 50px;
+    opacity: 0.2;
+}
+
+.bgwhite {
+    background-color: rgb(255, 255, 255);
+    color: black;
+}
+
+
+/* .smallbox:hover {
+    text-decoration: none;
+    color: #f9f9f9;
+  }
+   .smallbox:hover .icon {
+    font-size: 65px;
+  } */
+
+@media (max-width: 767px) {
+    .smallbox {
+        text-align: center;
+    }
+    .smallbox .icon {
+        right: 55px;
+    }
+    .smallbox p {
+        font-size: 12px;
+    }
+    .smallbox>.smallboxfooter {
+        position: relative;
+        padding: 3px 2px 18px 5px;
+    }
+    .costLabel {
+        position: relative;
+        top: -12px;
+        right: 50px;
+    }
+}
+
+.example-modal .modal {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    right: auto;
+    left: auto;
+    display: block;
+    z-index: 1;
+}
+
+.example-modal .modal {
+    background: transparent !important;
+}
+
+.frame {
+    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    height: 650px;
+    margin: 5px;
+    border-radius: 5px;
+}
+
+td.details-control {
+    size: 2px;
+    background: url('/static/img/plus1.png') no-repeat center center;
+    cursor: pointer;
+}
+
+tr.shown td.details-control {
+    background: url('/static/img/minus1.png') no-repeat center center;
+}
+
+#ta {
+    outline: none;
+    background: none;
+    border: none;
+    /* resize: none; */
+}
+
+.ta::placeholder {
+    color: black !important;
+    font-style: normal !important;
+}
+
+body {
+    font-family: Verdana;
+}
+
+.c3-line,
+.c3-focused {
+    stroke-width: 3px !important;
+}
+
+.c3-bar {
+    stroke: white !important;
+    stroke-width: 1;
+}
+
+.c3 text {
+    font-size: 12px;
+    color: grey;
+}
+
+.tick line {
+    stroke: white;
+}
+
+.c3-axis path {
+    stroke: grey;
+}
+
+.c3-circle {
+    opacity: 1 !important;
+}
+
+.dynamicdiv {
+    height: 300px;
+    /* 	display: flex;
+    align-items: center;
+    justify-content: center; */
+}
+
+.datatblDiv {
+    width: 100% !important;
+}
+
+.node {
+    border: solid 1px white;
+    font: 10px sans-serif;
+    line-height: 12px;
+    overflow: hidden;
+    position: absolute;
+    text-indent: 2px;
+}
+
+.toolTip {
+    position: absolute;
+    display: none;
+    width: auto;
+    height: auto;
+    background: none repeat scroll 0 0 white;
+    border: 0 none;
+    border-radius: 8px 8px 8px 8px;
+    box-shadow: -3px 3px 15px #888888;
+    color: black;
+    font: 12px sans-serif;
+    padding: 5px;
+    text-align: center;
+}
+
+#flipbook {
+    width: 400px;
+    height: 300px;
+}
+
+#flipbook .page {
+    width: 400px;
+    height: 300px;
+    background-color: white;
+    line-height: 300px;
+    font-size: 20px;
+    text-align: center;
+}
+
+#flipbook .page-wrapper {
+    -webkit-perspective: 2000px;
+    -moz-perspective: 2000px;
+    -ms-perspective: 2000px;
+    -o-perspective: 2000px;
+    perspective: 2000px;
+}
+
+#flipbook .hard {
+    background: #ccc !important;
+    color: #333;
+    -webkit-box-shadow: inset 0 0 5px #666;
+    -moz-box-shadow: inset 0 0 5px #666;
+    -o-box-shadow: inset 0 0 5px #666;
+    -ms-box-shadow: inset 0 0 5px #666;
+    box-shadow: inset 0 0 5px #666;
+    font-weight: bold;
+}
+
+#flipbook .odd {
+    background: -webkit-gradient(linear, right top, left top, color-stop(0.95, #FFF), color-stop(1, #DADADA));
+    background-image: -webkit-linear-gradient(right, #FFF 95%, #C4C4C4 100%);
+    background-image: -moz-linear-gradient(right, #FFF 95%, #C4C4C4 100%);
+    background-image: -ms-linear-gradient(right, #FFF 95%, #C4C4C4 100%);
+    background-image: -o-linear-gradient(right, #FFF 95%, #C4C4C4 100%);
+    background-image: linear-gradient(right, #FFF 95%, #C4C4C4 100%);
+    -webkit-box-shadow: inset 0 0 5px #666;
+    -moz-box-shadow: inset 0 0 5px #666;
+    -o-box-shadow: inset 0 0 5px #666;
+    -ms-box-shadow: inset 0 0 5px #666;
+    box-shadow: inset 0 0 5px #666;
+}
+
+#flipbook .even {
+    background: -webkit-gradient(linear, left top, right top, color-stop(0.95, #fff), color-stop(1, #dadada));
+    background-image: -webkit-linear-gradient(left, #fff 95%, #dadada 100%);
+    background-image: -moz-linear-gradient(left, #fff 95%, #dadada 100%);
+    background-image: -ms-linear-gradient(left, #fff 95%, #dadada 100%);
+    background-image: -o-linear-gradient(left, #fff 95%, #dadada 100%);
+    background-image: linear-gradient(left, #fff 95%, #dadada 100%);
+    -webkit-box-shadow: inset 0 0 5px #666;
+    -moz-box-shadow: inset 0 0 5px #666;
+    -o-box-shadow: inset 0 0 5px #666;
+    -ms-box-shadow: inset 0 0 5px #666;
+    box-shadow: inset 0 0 5px #666;
+}
+
+.widgetclass {
+    height: 390px;
+    overflow-y: scroll;
+}
+
+.liquidFillGaugeText {
+    font-family: Helvetica;
+    font-weight: bold;
+}
+
+.badget {
+    border: 2px;
+    border-radius: 5px;
+    margin: 5px;
+}
+
+
+/* MAke div as textarea or input box editable */
+
+.textarea {
+    -moz-appearance: textfield-multiline;
+    -webkit-appearance: textarea;
+    border: 1px solid gray;
+    font: medium -moz-fixed;
+    font: -webkit-small-control;
+    height: 121px;
+    overflow: auto;
+    padding: 2px;
+    resize: both;
+    width: 577px;
+}
+
+.input {
+    -moz-appearance: textfield;
+    -webkit-appearance: textfield;
+    background-color: white;
+    background-color: -moz-field;
+    border: 1px solid darkgray;
+    box-shadow: 1px 1px 1px 0 lightgray inset;
+    font: -moz-field;
+    font: -webkit-small-control;
+    margin-top: 5px;
+    padding: 2px 3px;
+    width: 398px;
+}
+
+
+/* MAke div as textarea or input box editable */
+
+
+/* Extra small devices (phones, 600px and down) */
+
+@media only screen and (max-width: 600px) {
+    .textarea {
+        width: 245px;
+        height: 121px;
+    }
+}
+
+
+/* Small devices (portrait tablets and large phones, 600px and up) */
+
+@media only screen and (min-width: 600px) {
+    .textarea {
+        width: 600px;
+        height: 121px;
+    }
+}
+
+
+/* Medium devices (landscape tablets, 768px and up) */
+
+@media only screen and (min-width: 768px) {
+    .textarea {
+        width: 548px;
+        height: 121px;
+    }
+}
+
+
+/* Large devices (laptops/desktops, 992px and up) */
+
+@media only screen and (min-width: 992px) {
+    .textarea {
+        width: 548px;
+        height: 121px;
+    }
+}
+
+
+/* Extra large devices (large laptops and desktops, 1200px and up) */
+
+@media only screen and (min-width: 1200px) {
+    .textarea {
+        width: 548px;
+        height: 121px;
+    }
+}
+
+span.td-container {
+    height: 50px !important;
+    width: 200px !important;
+    overflow-y: scroll;
+    display: inline-block;
+}
+
+.jstreeIcon {
+    margin-left: 15px;
+}
+
+.vakata-context,
+.vakata-context ul {
+    /* margin: 0; */
+    /* padding: 2px; */
+    position: absolute;
+    background: #f5f5f5;
+    border: 1px solid #979797;
+    box-shadow: 2px 2px 2px #999;
+}
+
+
+/*--------------------------------- Modal Left Right Toggle css------------------------------ */
+
+.modal.left .modal-dialog,
+.modal.right .modal-dialog {
+    position: fixed;
+    margin: auto;
+    width: 320px;
+    height: 100%;
+    -webkit-transform: translate3d(0%, 0, 0);
+    -ms-transform: translate3d(0%, 0, 0);
+    -o-transform: translate3d(0%, 0, 0);
+    transform: translate3d(0%, 0, 0);
+}
+
+.modal.left .modal-content,
+.modal.right .modal-content {
+    height: 100%;
+    overflow-y: auto;
+}
+
+.modal.left .modal-body,
+.modal.right .modal-body {
+    padding: 15px 15px 80px;
+}
+
+
+/*Left*/
+
+.modal.left.fade .modal-dialog {
+    left: -320px;
+    -webkit-transition: opacity 0.3s linear, left 0.3s ease-out;
+    -moz-transition: opacity 0.3s linear, left 0.3s ease-out;
+    -o-transition: opacity 0.3s linear, left 0.3s ease-out;
+    transition: opacity 0.3s linear, left 0.3s ease-out;
+}
+
+.modal.left.fade.in .modal-dialog {
+    left: 0;
+}
+
+
+/*Right*/
+
+.modal.right.fade .modal-dialog {
+    right: -320px;
+    -webkit-transition: opacity 0.3s linear, right 0.3s ease-out;
+    -moz-transition: opacity 0.3s linear, right 0.3s ease-out;
+    -o-transition: opacity 0.3s linear, right 0.3s ease-out;
+    transition: opacity 0.3s linear, right 0.3s ease-out;
+}
+
+.modal.right.fade.in .modal-dialog {
+    right: 0;
+}
+
+
+/* ----- MODAL STYLE ----- */
+
+.modal-content {
+    border-radius: 0;
+    border: none;
+}
+
+.modal-header {
+    border-bottom-color: #EEEEEE;
+    background-color: #FAFAFA;
+}
+
+.chosen-container {
+    text-align: left; /* // overrides body text-align */
+  }
+  
+
+/*--------------------------------- Modal Left Right Toggle css------------------------------ */
+/* ---------------------------------D3 tool tip --------------------------------------------- */
+
+  .names {
+  fill: none;
+  stroke: #fff;
+  stroke-linejoin: round;
+  }
+
+    /* Tooltip CSS */
+    .d3-tip {
+    line-height: 1.5;
+    font-weight: 400;
+    font-family:"avenir next", Arial, sans-serif;
+    padding: 6px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #FFA500;
+    border-radius: 1px;
+    pointer-events: none;
+    }
+
+    /* Creates a small triangle extender for the tooltip */
+    .d3-tip:after {      
+      box-sizing: border-box;
+      display: inline;
+      font-size: 8px;
+      width: 100%;
+      line-height: 1.5;
+      color: rgba(0, 0, 0, 0.6);
+      position: absolute;
+      pointer-events: none;
+      
+    }
+
+    /* Northward tooltips */
+    .d3-tip.n:after {
+      content: "\25BC";
+      margin: -1px 0 0 0;
+      top: 100%;
+      left: 0;
+      text-align: center;
+    }
+
+    /* Eastward tooltips */
+    .d3-tip.e:after {
+      content: "\25C0";
+      margin: -4px 0 0 0;
+      top: 50%;
+      left: -8px;
+    }
+
+    /* Southward tooltips */
+    .d3-tip.s:after {
+      content: "\25B2";
+      margin: 0 0 1px 0;
+      top: -8px;
+      left: 0;
+      text-align: center;
+    }
+
+    /* Westward tooltips */
+    .d3-tip.w:after {
+      content: "\25B6";
+      margin: -4px 0 0 -1px;
+      top: 50%;
+      left: 100%;
+    }
+
+/*    text{
+      pointer-events:none;
+    }*/
+
+    .details{
+      color:white;
+    }
+
+    .thead-d {
+        color: #fff;
+        background-color: #002c42;
+    }
+
+    .modal-lg{
+        width:auto !important;
+    }
+
+/* ---------------------------------D3 tool tip --------------------------------------------- */

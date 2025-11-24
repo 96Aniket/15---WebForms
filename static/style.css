@@ -1,0 +1,824 @@
+body {
+    margin: 0;
+    padding: 1px;
+    background-color: white;
+    font-family: 'Arial', sans-serif;
+    width: 100%; /* Ensures full width of the viewport */
+    height: 100%; /* Ensures full height of the viewport */
+}
+
+
+.container {
+    width: 100%;
+    max-width: none;
+    padding: 0 20px; /* Optional: Adjust if you want some space inside */
+    box-sizing: border-box; /* Ensures padding doesn't affect the width */
+    
+}
+
+/* Header Layout */
+.header {
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    width: 100%; /* Ensures full width of the viewport */
+}
+
+/* Table Container */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto; /* Allow horizontal scrolling if needed */
+    margin-top: 20px;  /* Add margin for spacing */
+    height: 100vh; /* Set a max height for scrollability */
+    overflow-y: auto; /* Enable vertical scrolling */
+    position: relative;
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: #888 #f1f1f1; /* Firefox */
+    
+}
+
+.table-responsive::-webkit-scrollbar {
+    display: none;
+    
+}
+
+
+.table th {
+    background-color: white; /* Ensure header visibility */
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1); /* Add subtle shadow */
+    border-bottom: 1px solid black; 
+    
+}
+
+/* Table Styling */
+.table {
+    width: 100%;  /* Ensures the table itself takes up full width */
+    word-wrap: break-word; /* Breaks words within cells if necessary */
+    border-collapse: collapse; /* Ensures no spacing between borders of adjacent cells */
+    font-size: 12px; /* Reduces font size for a more compact look */
+    min-width: 100%;  /* Ensure the table doesn't shrink below the screen width */
+   
+}
+
+/* Table Headers and Cells */
+td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+    white-space: nowrap; /* Prevents text from wrapping */
+    
+}
+
+/* Header Row Styling */
+th {
+    background-color: #209ad3 !important;
+    font-weight: bold;
+    color: white !important;
+    text-transform: uppercase;
+    border: 1px solid black;
+    padding: 0px;
+    text-align: left;
+    white-space: nowrap; /* Prevents text from wrapping */
+
+}
+
+
+
+/* Sleek & Minimalistic Logo */
+.logo {
+    height: 30rem; /* Keeping your size */
+    width: 30px;
+    margin-right: 15px;
+    align-self: center;
+    transition: transform 0.3s ease-in-out;
+    display: inline-block;
+    transition: transform 0.5s ease, filter 0.5s ease-in-out;
+}
+
+.logo:hover {
+    transform: rotate(360deg) scale(1.2); /* Full rotation & upscale */
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8)); /* Golden glow effect */
+}
+
+/* Stylish and Professional Title */
+.title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #222; /* Deep black for elegance */
+    margin: 0 auto; /* Centering */
+    text-align: center;
+    flex-grow: 1;
+    font-family: 'Playfair Display', serif; /* Luxurious, sophisticated font */
+    text-transform: uppercase; /* Adds a professional touch */
+    letter-spacing: 2px; /* Enhances readability */
+    margin-top: 20px;
+    margin-bottom: 10px;
+    position: relative; /* For decorative elements */
+    padding: 10px 20px;
+}
+
+/* Adding an elegant underline effect */
+.title::after {
+    content: "";
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(to right, #FFA726 ,  #FF6F00);
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+/* Gentle shadow and animation */
+.title:hover {
+    color: #111;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease-in-out;
+}
+
+
+/* Style for the search bar container */
+.search-bar-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 10px;
+
+}
+
+/* Style for the search bar input */
+.search-bar {
+    width: 220px;
+    padding: 6px 16px;
+    font-size: 13px;
+    border: 2px solid #ccc;
+    border-radius: 25px;
+    background-color: white;
+    transition: all 0.3s ease-in-out;
+    margin-top: 0.5cm; /* 5cm space above the logo */
+    margin-bottom: 0.5ch; /* 5ch space below the logo */
+}
+
+/* Focus effect to enhance interactivity */
+.search-bar:focus {
+    border-color: #4CAF50; /* Green border on focus */
+    outline: none; /* Remove default focus outline */
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.7); /* Green shadow */
+}
+
+/* Optional: Hover effect */
+.search-bar:hover {
+    border-color: black; /* Darker border on hover */
+}
+
+/* Responsive Adjustments */
+@media screen and (max-width: 768px) {
+    .title {
+        font-size: 16px;
+    }
+
+    .search-bar {
+        width: 200px;
+    }
+}
+
+
+/* Table Container */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto; /* Allow horizontal scrolling if needed */
+    margin-top: 20px;  /* Add margin for spacing */
+}
+
+.add-row{
+    background-color: rgb(255, 187, 0);
+    position: fixed;
+    top: 85px;
+    right: 80px;
+    border: none;
+    outline: none;
+    font-size: 13px; 
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px; 
+    border-radius: 4px;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: auto; 
+    min-width: unset; 
+    text-align: center;
+    white-space: nowrap; 
+    margin-right: 6px;
+}
+
+/* Dropdown Styling */
+.position-relative {
+    position: relative;
+    text-align: center;
+    padding-bottom: 5px;
+}
+
+.position-relative select {
+    width: 100px; /* Increased width for better appearance */
+    margin-top: 5px;
+    font-size: 12px;
+    padding: 6px;
+    border-radius: 4px;
+    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensures the dropdown is below the header label */
+.position-relative span {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Style for the logo */
+.logo {
+    height: 60px; /* Adjust height based on the logo's original size */
+    width: auto; /* Maintain aspect ratio */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Smooth transition for hover effect */
+    margin-right: 20px; /* Optional: Add space to the right of the logo */
+}
+
+/* Hover effect for logo */
+.logo:hover {
+    transform: scale(1.1); /* Slightly increase the size when hovered */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Add a soft shadow around the logo */
+}
+
+/* Optional: Centering the logo vertically in the header */
+.header img.logo {
+    align-self: center; /* Vertically center the logo in the header */
+}
+
+/* Classy & Compact Header Styles */
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffffff;
+    padding: 10px 3vw;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 56px;
+    border: 1.5px solid transparent;
+    border-image: linear-gradient(to right, #e0e0e0, #f8f8f8);
+    border-image-slice: 1;
+    border-radius: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    animation: fadeInUp 0.4s ease-in-out;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(6px); /* Adds a slight blur for a premium feel */
+}
+
+
+/* Fade-in and slide-up animation */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px); /* Starts above */
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0); /* Final position */
+    }
+}
+
+/* Sticky Table Header (For Vertical Scrolling) */
+thead th {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 103; /* Ensures headers stay above content */
+}
+
+
+/* Custom Scrollbar (Optional for better UI) */
+.table-responsive::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+  
+.table thead tr{
+    position: sticky;
+    top: 0;
+    background-color: white;
+    z-index: 500;
+    border: 2px solid  #e28b26;
+}
+.header-container .logo {
+    height: 50px; /* Adjust as needed */
+    width: auto; /* Maintain aspect ratio */
+    margin-right: 20px; /* Space between logo and title */
+    align-self: center;
+    margin-top: 1cm; /* 5cm space above the logo */
+    margin-bottom: 1ch; /* 5ch space below the logo */
+}
+
+/* Fixed, Stylish Sidebar */
+#sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px; /* Hidden by default */
+    width: 250px;
+    height: 100vh; /* Full viewport height */
+    background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(52, 73, 94, 0.8));
+    backdrop-filter: blur(12px);
+    padding: 25px 20px;
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.25);
+    transition: left 0.35s ease-in-out;
+    border-right: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0 14px 14px 0;
+    z-index: 1200;
+    overflow-y: auto;
+
+    /* Smooth scroll */
+    scroll-behavior: smooth;
+    
+    /* Hide native scrollbars (optional) */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE & Edge */
+}
+
+
+
+.sidebar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+  }
+#sidebar.active {
+    left: 0;
+}
+
+/* Sidebar Links */
+#sidebar a {
+    color: #ffffff;
+    text-decoration: none;
+    display: block;
+    font-size: 17px;
+    font-weight: 500;
+    padding: 12px 20px;
+    margin: 10px 0;
+    border-radius: 8px;
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 3D Neon Glow Effect */
+#sidebar a::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    height: 300%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 10%, transparent 80%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+#sidebar a:hover::before {
+    opacity: 1;
+}
+
+/* Sidebar Links Hover Effect */
+#sidebar a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Close Button */
+.close-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease-in-out;
+}
+
+.close-btn:hover {
+    color: #f1c40f;
+    transform: scale(1.1);
+}
+
+
+/* Hamburger Button */
+.hamburger {
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid black;
+    background-color: transparent;
+    color: black;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+}
+
+.hamburger:hover {
+    transform: rotate(90deg);
+    /* animation: spin 1ms linear infinite; */
+}
+/* 
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  } */
+
+  
+/* Buttons */
+button {
+    padding: 8px 14px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+
+/* Common button styling */
+
+/* Container to group buttons together side by side */
+.button-group {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+/* Common styles for both buttons */
+.modify-btn,
+.delete-btn {
+    border: none;
+    outline: none;
+    font-size: 11px; /* Smaller icon size */
+    font-weight: 600;
+    cursor: pointer;
+    padding: 3px 6px;
+    border-radius: 1px;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f5f5;
+    color: #333;
+    margin: 0;
+    width: 28px;
+    height: 28px;
+}
+
+/* Cute vertical separator */
+.separator {
+    width: 1px;
+    height: 18px;
+    background-color: #ccc;
+    margin: 0 4px;
+}
+
+
+/* Modify Button */
+.modify-btn {
+    background: #28a745;
+    color: white;
+    box-shadow: 0 2px 4px rgba(79, 172, 254, 0.3);
+    display: flex;
+}
+
+.modify-btn:hover {
+    background: linear-gradient(135deg, #00fe4c);
+    box-shadow: 0 4px 8px rgba(79, 172, 254, 0.4);
+    transform: translateY(-1px);
+}
+
+
+.delete-btn {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: white;
+    box-shadow: 0 2px 4px rgba(255, 65, 108, 0.3);
+    display: flex; 
+}
+
+
+.delete-btn:hover {
+    background: linear-gradient(135deg, #ff4b2b, #ff416c);
+    box-shadow: 0 4px 8px rgba(255, 65, 108, 0.4);
+    transform: translateY(-1px);
+}
+
+
+/* Pop-up message styles */
+.popup {
+    position: fixed;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 30px;
+    border-radius: 15px;
+    font-size: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    opacity: 0;
+    animation: slideIn 1s forwards, fadeOut 3s 2s forwards; /* Combined animation */
+}
+
+/* Success Popup */
+.popup.success {
+    background: linear-gradient(135deg, #4CAF50, #2d7f3f);
+    color: white;
+    border: 2px solid #4CAF50;
+    box-shadow: 0 15px 30px rgba(76, 175, 80, 0.3); /* Soft green shadow */
+}
+
+/* Error Popup */
+.popup.error {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+    color: white;
+    border: 2px solid #f44336;
+    box-shadow: 0 15px 30px rgba(244, 67, 54, 0.3); /* Soft red shadow */
+}
+
+/* Slide-in animation */
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-30px); /* Start from above */
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0); /* Final position */
+    }
+}
+
+/* Fade-out animation */
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Cool glowing effect on hover */
+.popup:hover {
+    animation: pulse 1s infinite alternate; /* Pulsing effect */
+}
+
+/* Pulse animation for the hover effect */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    100% {
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+}
+
+
+/* Style for the confirmation popup */
+.confirmation-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #2c3e50; /* Darker background for a professional look */
+    color: #ecf0f1; /* Light text color */
+    padding: 25px 35px;
+    border-radius: 12px; /* Slightly larger rounded corners */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 300px; /* Fixed width for a uniform appearance */
+    animation: fadeIn 0.3s ease-in-out; /* Smooth fade-in animation */
+}
+
+/* Fade-in animation for the popup */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Style for the message in the popup */
+.confirmation-popup p {
+    font-size: 18px;
+    margin-bottom: 25px;
+    text-align: center;
+    line-height: 1.5;
+    font-weight: 500;
+    max-width: 250px;
+}
+
+/* Button container styles */
+.confirmation-buttons {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* Style for the confirmation buttons */
+.confirm-btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px; /* Smooth rounded corners */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 45%;
+}
+
+.yes-btn {
+    background-color: #27ae60; /* Green color for 'Yes' */
+    color: #fff;
+}
+
+.yes-btn:hover {
+    background-color: #2ecc71; /* Lighter green on hover */
+    transform: scale(1.05); /* Slight scaling on hover for effect */
+}
+
+.no-btn {
+    background-color: #e74c3c; /* Red color for 'No' */
+    color: #fff;
+}
+
+.no-btn:hover {
+    background-color: #c0392b; /* Darker red on hover */
+    transform: scale(1.05); /* Slight scaling on hover for effect */
+}
+
+/* Optional: Dark background overlay */
+.confirmation-popup::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6); /* Darker overlay */
+    z-index: -1;
+}
+
+/* Additional animation for button hover */
+.confirm-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Optional: Add a subtle animation when the popup fades out */
+.confirmation-popup.fade-out {
+    animation: fadeOut 0.3s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+}
+
+
+.download-wrapper {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 40px;
+}
+
+.download-icon-btn {
+    position: fixed;
+    top: 85px;
+    right: 20px;
+    border: none;
+    outline: none;
+    font-size: 13px; 
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px; 
+    border-radius: 4px;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: auto; 
+    min-width: unset; 
+    text-align: center;
+    white-space: nowrap; 
+    margin-right: 6px;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+    transition: all 0.3s ease-in-out;
+}
+
+.download-icon-btn:hover {
+    background: linear-gradient(135deg, #00f2fe, #4facfe);
+    transform: translateY(-1px);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: none;
+    min-width: 170px;
+    z-index: 1001;
+}
+
+.dropdown-menu button {
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    background: none;
+    text-align: left;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+}
+
+.dropdown-menu button:hover {
+    background-color: #f2f2f2;
+}
+
+.save-btn{
+    position: fixed;
+    top: 85px;
+    right: 50px;
+    border: none;
+    outline: none;
+    font-size: 13px; 
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px; 
+    border-radius: 4px;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: auto; 
+    min-width: unset; 
+    text-align: center;
+    white-space: nowrap; 
+    margin-right: 6px;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: black;
+
+}

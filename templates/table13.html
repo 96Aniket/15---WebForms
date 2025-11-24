@@ -1,0 +1,109 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<body>
+    <header class="header-container">
+
+
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 header">
+                <!-- Logo -->
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" class="logo">
+                <!-- Title -->
+                <h2 class="title">Pipeline Integrity </h2>
+
+            </div>
+        </div>
+    </header>
+    <br>
+<div class="form-container " id="page1">
+    <div class="header-row"> Pipeline Infrastructure Limited <br>
+    GUARD TRACKING STATUS </div>
+
+
+  
+  <table id="editable-table">
+    <thead style="background-color: rgb(190, 183, 183);">
+      <tr>
+        <th>CS</th>
+        <th>TLP Covered</th>
+        <th>TLP Not Covered</th>
+        <th>Total TLP</th>
+        <th>% Covered</th>
+        <th>% Not Covered</th>
+        <th>Remark</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>CS01</td><td></td><td></td><td></td><td></td><td></td><td></td>
+      </tr>
+            <tr>
+        <td>CS02</td><td></td><td></td><td></td><td></td><td></td><td></td>
+      </tr>
+            <tr>
+        <td>CS03</td><td></td><td></td><td></td><td></td><td></td><td></td>
+      </tr>
+            <tr>
+        <td>CS04</td><td></td><td></td><td></td><td></td><td></td><td></td>
+      </tr>
+            <tr>
+        <td>CS05</td><td></td><td></td><td></td><td></td><td></td><td></td>
+      </tr>
+            <tr>
+        <td>CS06</td><td></td><td></td><td></td><td></td><td></td><td></td>
+      </tr>
+            <tr>
+        <td>CS07</td><td></td><td></td><td></td><td></td><td></td><td></td>
+      </tr>
+            <tr>
+        <td>CS08</td><td></td><td></td><td></td><td></td><td></td><td></td>
+      </tr>
+            <tr>
+        <td>CS09</td><td></td><td></td><td></td><td></td><td></td><td></td>
+      </tr>
+            <tr>
+        <td>CS10</td><td></td><td></td><td></td><td></td><td></td><td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+<!-- /Modify, Save and Add row buttons-->
+<button class="modify-btn" onclick="modifyRow()">
+  <i class="fas fa-pencil-alt"></i>
+</button>
+
+
+<!-- <button class="add-row" id="addRowButton"><i class="fas fa-plus"></i></button>
+    <br style="gap: 1px;"> -->
+
+
+
+    
+
+</div> 
+<div class="d-flex justify-content-center mt-4" style="gap: 20px;">
+  <button id="btnBack" class="btn btn-secondary px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Back</button>
+  <button id="btnDraft" class="btn btn-warning px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Save to Draft</button>
+  <button id="btnNext" class="btn btn-primary px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Next</button>
+</div>
+
+</body>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="/static/javascript/table13.js"></script>
+</html>
+
+
+
+  
+
+

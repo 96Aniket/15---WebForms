@@ -1,0 +1,183 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='table6.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header class="header-container">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 header">
+                <!-- Logo -->
+                <img src="{{ url_for('static', filename='IMG/logo.png') }}" alt="Logo" class="logo">
+                <!-- Title -->
+                <h2 class="title">Pipeline Integrity</h2>
+            </div>
+        </div>
+    </header>
+    <br>
+
+    <div class="form-container" id="page1">
+        <div class="header-row">ROU Issues</div>
+        <div class="sub-header main-header">
+            Tracking & Trend in RoU Issues
+        </div>
+
+        <!-- 👇 scroll wrapper -->
+        <div style="overflow-x:auto;">
+            <table>
+                <thead style="background-color: rgb(190, 183, 183);">
+                    <tr class="data-row">
+                        <th rowspan="2">Sr.No</th>
+                        <th rowspan="2">Jurisdiction</th>
+                        <th colspan="4">Cat-I: Illegal Work</th>
+                        <th colspan="4">Cat-II: Third Party Damage</th>
+                        <th colspan="4">Cat-III: Encroachments</th>
+                        <th colspan="4">Cat-IV: Incomplete ROU Restoration / Washed outs</th>
+                        <th colspan="4">Cumulative as on date</th>
+                    </tr>
+                    <tr class="data-row">
+                        <th>Previous Month balance</th>
+                        <th>New Issues</th>
+                        <th>Issues resolved</th>
+                        <th>Pending</th>
+                        <th>Previous Month balance</th>
+                        <th>New Issues</th>
+                        <th>Issues resolved</th>
+                        <th>Pending</th>
+                        <th>Previous Month balance</th>
+                        <th>New Issues</th>
+                        <th>Issues resolved</th>
+                        <th>Pending</th>
+                        <th>Previous Month balance</th>
+                        <th>New Issues</th>
+                        <th>Issues resolved</th>
+                        <th>Pending</th>
+                        <th>Previous Month balance</th>
+                        <th>New Issues</th>
+                        <th>Issues resolved</th>
+                        <th>Pending</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Total Row -->
+                    <tr class="data-row">
+                        <td contenteditable="false">Total</td><td></td>
+                        <td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td>
+                        <td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td>
+                        <td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td>
+                        <td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td>
+                        <td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td>
+                    </tr>
+
+                    <!-- Area rows -->
+                    <tr class="data-row"><td contenteditable="false">1</td><td contenteditable="false">Area-1</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                    <tr class="data-row"><td contenteditable="false">2</td><td contenteditable="false">Area-2</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                    <tr class="data-row"><td contenteditable="false">3</td><td contenteditable="false">Area-3</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                    <tr class="data-row"><td contenteditable="false">4</td><td contenteditable="false">Area-4</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                    <tr class="data-row"><td contenteditable="false">5</td><td contenteditable="false">Area-5</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                    <tr class="data-row"><td contenteditable="false">6</td><td contenteditable="false">Area-6</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                    <tr class="data-row"><td contenteditable="false">7</td><td contenteditable="false">Area-7</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                    <tr class="data-row"><td contenteditable="false">8</td><td contenteditable="false">Area-8</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                    <tr class="data-row"><td contenteditable="false">9</td><td contenteditable="false">Area-9</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                    <tr class="data-row"><td contenteditable="false">10</td><td contenteditable="false">Area-10</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+
+                    <!-- Notes -->
+                    <tr>
+                        <td colspan="2" style="text-align:left;">New Issues <br> reported this <br> month</td>
+                        <td id="newIssuesCell" colspan="20" contenteditable="true" style="text-align:left;">
+                            1. Encroachment was reported at KP 317.45 in Area 03
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2" style="text-align:left;">Issues resolved <br> this month</td>
+                        <td id="resolvedIssuesCell" colspan="20" contenteditable="true" style="text-align:left;">Nil</td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2" style="text-align:left;">Note</td>
+                        <td id="generalNoteCell" colspan="20" contenteditable="true" style="text-align:left;">
+                            Encroachments reported and pending for resolution of FY 2023-25 are included in the RoU issues worksheet
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2" style="text-align:left;">Category Details</td>
+                        <td id="categoryDetailsCell" colspan="20" contenteditable="true" style="text-align:left;">
+                            • Category I: Illegal Work like Mining, Soil theft / removal, blasting, quarrying within RoU.<br>
+                            • Category II: Third party damage like TLP Damage / theft, OFC / Cable cuts, Coating damage, Pipeline damage etc.<br>
+                            • Category III: Encroachments like Construction of any building or structure, etc.<br>
+                            • Category IV: Washouts and incomplete ROU Restoration.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2" style="text-align:left;">Extra Note</td>
+                        <td id="extraNoteCell" colspan="20" contenteditable="true" style="text-align:left;"></td>
+                    </tr>
+                    
+                </tbody>
+
+
+                
+
+
+
+
+
+            </table>
+        </div>
+        <!-- 👆 scroll wrapper end -->
+
+        <!-- <button class="modify-btn" onclick="modifyRow()">
+            <i class="fas fa-pencil-alt"></i>
+        </button> -->
+
+        <br style="gap: 1px;">
+
+        <div class="footer"></div>
+
+
+
+        
+    <div class="two-grid-container">
+    <!-- Image Upload Box 3 -->
+    <div class="upload-box" id="uploadBox3">
+      <div class="upload-area" id="uploadArea3">
+        <p>Drag & Drop Image</p>
+        <p>or</p>
+        <button class="upload-btn">Browse</button>
+        <input type="file" accept="image/*" style="display: none;" />
+      </div>
+    </div>
+    <!-- Image Upload Box 4 -->
+    <div class="upload-box" id="uploadBox4">
+      <div class="upload-area" id="uploadArea4">
+        <p>Drag & Drop Image</p>
+        <p>or</p>
+        <button class="upload-btn">Browse</button>
+        <input type="file" accept="image/*" style="display: none;" />
+      </div>
+    </div>
+  </div>
+
+
+
+    </div>
+
+    <div class="d-flex justify-content-center mt-4" style="gap: 20px; padding-bottom: 3%;">
+        <button id="btnBack" class="btn btn-secondary px-4 py-1" style="font-size: 0.9rem; min-width: 120px;">Back</button>
+        <button id="btnDraft" class="btn btn-warning px-4 py-1" style="font-size: 0.9rem; min-width: 120px;">Save to Draft</button>
+        <button id="btnNext" class="btn btn-primary px-4 py-1" style="font-size: 0.9rem; min-width: 120px;">Next</button>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/static/javascript/table6.js"></script>
+</body>
+</html>

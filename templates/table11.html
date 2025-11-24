@@ -1,0 +1,112 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+      
+
+      #editable-table input.form-control {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+    </style>
+</head>
+
+<body style="width: 100%;">
+    <header class="header-container">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 header">
+                <img src="{{ url_for('static', filename='IMG/logo.png') }}" alt="Logo" class="logo">
+                <h2 class="title">Pipeline Integrity</h2>
+            </div>
+        </div>
+    </header>
+
+    <br>
+
+    <div class="form-container" style="width: 100%;" id="page1">
+        <div class="header-row" style="width: 100%;">Public Awareness Program</div>
+
+        <div style="overflow-x: auto; width: 100%;">
+            <table id="editable-table">
+                <thead style="background-color: rgb(190, 183, 183);">
+                    <tr>
+                        <th rowspan="2" class="Category-of-PAP">Category of PAP</th>
+                        <th colspan="2">CS01</th><th colspan="2">CS02</th><th colspan="2">CS03</th><th colspan="2">CS04</th>
+                        <th colspan="2">CS05</th><th colspan="2">CS06</th><th colspan="2">CS07</th><th colspan="2">CS08</th>
+                        <th colspan="2">CS09</th><th colspan="2">CS10</th>
+                        <th rowspan="2" class="action-column" style="display: none;">Action</th>
+                    </tr>
+                    <tr>
+                        <th>Schedule</th><th>Status</th><th>Schedule</th><th>Status</th>
+                        <th>Schedule</th><th>Status</th><th>Schedule</th><th>Status</th>
+                        <th>Schedule</th><th>Status</th><th>Schedule</th><th>Status</th>
+                        <th>Schedule</th><th>Status</th><th>Schedule</th><th>Status</th>
+                        <th>Schedule</th><th>Status</th><th>Schedule</th><th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="pap-table-body">
+                    {% for i in range(10) %}
+                    <tr class="data-row">
+                        <td><span></span></td>
+                        {% for j in range(20) %}
+                        <td><span></span></td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+
+                    <tr id="total-row">
+                        <td>Total</td>
+                        {% for i in range(20) %}
+                        <td><span></span></td>
+                        {% endfor %}
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- /Modify, Save and Add row buttons-->
+        <button class="modify-btn" onclick="modifyRow()">
+          <i class="fas fa-pencil-alt"></i>
+        </button>
+        <button class="add-row" id="addRowButton"><i class="fas fa-plus"></i></button>
+        <br>
+
+        <div class="two-grid-container">
+            <div class="upload-box" id="uploadBox3">
+                <div class="upload-area" id="uploadArea3">
+                    <p>Drag & Drop Image</p>
+                    <p>or</p>
+                    <button class="upload-btn">Browse</button>
+                    <input type="file" accept="image/*" style="display: none;" />
+                </div>
+            </div>
+
+            <div class="upload-box" id="uploadBox4">
+                <div class="upload-area" id="uploadArea4">
+                    <p>Drag & Drop Image</p>
+                    <p>or</p>
+                    <button class="upload-btn">Browse</button>
+                    <input type="file" accept="image/*" style="display: none;" />
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-center mt-4" style="gap: 20px;">
+            <button id="btnBack" class="btn btn-secondary px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Back</button>
+            <button id="btnDraft" class="btn btn-warning px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Save to Draft</button>
+            <button id="btnNext" class="btn btn-primary px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Next</button>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/static/javascript/table11.js"></script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <title>Report Approval System</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Monda:wght@400..700&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+        :root {
+            --primary-color: #e2c992;
+            --secondary-color: #f8f9fa;
+            --accent-color: #4dabf7;
+            --success-color: #198754;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --text-color: #333;
+            --light-text: #6c757d;
+            --border-color: #dee2e6;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            background-color: #f5f8fa;
+            font-family: "Poppins", sans-serif;
+            color: var(--text-color);
+            /* padding: 20px 0; */
+            font-family: "Monda", serif;
+
+        }
+
+        .page-header {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .page-title {
+            color: black;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 24px;
+        }
+
+        .page-subtitle {
+            color: var(--light-text);
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+            padding: 15px 20px;
+            border-bottom: none;
+        }
+
+        .card-body {
+            padding: 20px;
+            background-color: white;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: var(--text-color);
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            padding: 10px 15px;
+            box-shadow: none;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(58, 86, 165, 0.25);
+        }
+
+        .btn {
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #2c4282;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            border: none;
+        }
+
+        .btn-success:hover {
+            background-color: #157347;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            border: none;
+        }
+
+        .btn-danger:hover {
+            background-color: #bb2d3b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            border: none;
+            color: #212529;
+        }
+
+        .btn-warning:hover {
+            background-color: #ffca2c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            background-color: white;
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            background-color: rgb(192, 192, 192);
+            color: black;
+            padding: 15px 20px;
+            font-weight: 600;
+        }
+
+        .table-subtitle {
+            font-size: 15px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 0 20px 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table thead th {
+            background-color: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            font-weight: 600;
+            color: var(--text-color);
+            padding: 12px 15px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .table tbody td {
+            border: 1px solid #e9ecef;
+            padding: 12px 15px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: rgba(58, 86, 165, 0.03);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .btn-view {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .btn-view:hover {
+            background-color: #3a8fd9;
+            transform: translateY(-1px);
+        }
+
+        .green {
+            background-color: #d4edda !important;
+            color: #155724;
+            font-weight: 500;
+        }
+
+        .yellow {
+            background-color: #fff3cd !important;
+            color: #856404;
+            font-weight: 500;
+        }
+
+        .red {
+            background-color: #f8d7da !important;
+            color: #721c24;
+            font-weight: 500;
+        }
+
+        /* Dark header styling */
+        #dataTable thead th {
+            background-color: var(--primary-color);
+            color: black;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        /* Responsive styling */
+        @media (max-width: 768px) {
+            .button-group {
+                flex-direction: column;
+            }
+        }
+
+        .is-invalid {
+            border: 2px solid var(--danger-color);
+        }
+
+        /* Animation for table rows */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #iacTable tbody tr {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+    </style>
+
+    <style>
+        /* Modal CSS */
+        .modal-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1050;
+            /* Higher z-index to ensure it's on top */
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .modal-container.show {
+            display: flex !important;
+            /* Using !important to override any other styles */
+        }
+
+
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 400px;
+            max-width: 90%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            /* Ensure positioning context */
+            margin: auto;
+            /* Center horizontally */
+        }
+
+        .modal-header {
+            padding: 15px 20px;
+            background-color: #e2c992;
+            color: white;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .close-button {
+            cursor: pointer;
+            font-size: 22px;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-cancel,
+        .btn-reject {
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-cancel {
+            background-color: #f8f9fa;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        .btn-reject {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background-color: #e2e6ea;
+        }
+
+        .btn-reject:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <br>
+        <div class="page-header">
+            <h1 class="page-title">Report Approval - (Instrument Air Compressor)</h1>
+        </div>
+
+        <!-- Approval List Table -->
+        <div class="card" id="iacdatatablediv">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Pending Approvals</span>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="iacTable" class="table table-bordered table-sm table-hover nowrap w-100">
+                        <thead>
+                            <tr>
+                                <th width="100">Actions</th>
+                                <th>User Name</th>
+                                <th>Area</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Shift</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Details Section -->
+        <div class="table-container" id="iac_table">
+            <input type="hidden" id="modalrowid">
+            <input type="hidden" id="modalusername">
+            <!-- <div class="table-header">
+                <h3 style="margin: 0;">INSTRUMENT AIR COMPRESSOR SYSTEM</h3>
+            </div> -->
+
+            <div class="button-group mt-3">
+                <button class="btn" style="background-color: #149257;color: white;" onclick="approvebtn()"><i
+                        class="fas fa-check me-2"></i>Approve</button>
+                <button class="btn btn-danger" id="rejectbtn"><i class="fas fa-times me-2"></i>Reject</button>
+                <button class="btn btn-warning" id="closebtn"><i class="fas fa-arrow-left me-2"></i>Cancel</button>
+            </div>
+
+            <div class="table-responsive p-3">
+                <table id="dataTable" class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>SR.NO</th>
+                            <th>DESCRIPTION OF PARAMETERS</th>
+                            <th>TAG.NO</th>
+                            <th>UOM</th>
+                            <th>Min-Limits</th>
+                            <th>Max-Limits</th>
+                            <th>Process value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataBody">
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reject Modal HTML -->
+    <div class="modal-container" id="rejectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Rejection Remarks</h5>
+                <span class="close-button" id="closerejectbtn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="rejectRemarks">Please provide reason for rejection:</label>
+                    <textarea id="rejectRemarks" rows="4" placeholder="Enter your rejection remarks here..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <!-- <button class="btn-cancel">Cancel</button> -->
+                <button class="btn-reject" onclick="rejectbtn()">Reject</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../static/javascript/iac_report_approve.js"></script>
+</body>
+
+</html>

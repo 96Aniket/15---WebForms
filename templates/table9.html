@@ -1,0 +1,138 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+</head>
+    <title>{{ table_name }}</title>
+</head>
+<body>
+    <header class="header-container">
+
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 header">
+                <!-- Logo -->
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" class="logo">
+                <!-- Title -->
+                <h2 class="title">Pipeline Integrity </h2>
+
+            </div>
+        </div>
+    </header>
+    <br>
+
+<div class="form-container " id="page6">
+    <div class="header-row">Integrity Management Programmed Monitoring</div>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+  <thead style="background-color: rgb(190, 183, 183);">
+    <tr>
+      <th>Sl.</th>
+      <th>Date of issue reported</th>
+      <th>Segments</th>
+      <th>Risk level</th>
+      <th>Control Measures adopted/proposed</th>
+      <th>Present Status</th>
+      <th>Present Risk Level</th>
+      <th>Responsibility</th>
+      <th>Target Date</th>
+      <th>Remark</th>
+      <th class="action-column" style="display:none;">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td class="action-column" style="display:none;">
+        <button class="btn btn-sm btn-danger delete-btn"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>
+    <tr>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td class="action-column" style="display:none;">
+        <button class="btn btn-sm btn-danger delete-btn"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>
+    <tr>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td class="action-column" style="display:none;">
+        <button class="btn btn-sm btn-danger delete-btn"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>
+    <tr>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td class="action-column" style="display:none;">
+        <button class="btn btn-sm btn-danger delete-btn"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>
+    <tr>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td class="action-column" style="display:none;">
+        <button class="btn btn-sm btn-danger delete-btn"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    <button class="modify-btn" onclick="modifyRow()"><i class="fas fa-pencil-alt"></i></button>
+    <button class="add-row" id="addRowButton"><i class="fas fa-plus"></i></button>
+</div>
+
+<div class="d-flex justify-content-center mt-4" style="gap: 20px;">
+  <button id="btnBack" class="btn btn-secondary px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Back</button>
+  <button id="btnDraft" class="btn btn-warning px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Save to Draft</button>
+  <button id="btnNext" class="btn btn-primary px-4 py-1" style="min-width: 120px; font-size: 0.9rem;">Next</button>
+</div>
+
+</body>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="/static/javascript/table9.js"></script>
+</html>

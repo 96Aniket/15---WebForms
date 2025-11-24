@@ -1,0 +1,194 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  
+  
+<body>
+    <header class="header-container">
+
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 header">
+                <!-- Logo -->
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" class="logo">
+                <!-- Title -->
+                <h2 class="title">Pipeline Integrity </h2>
+
+            </div>
+        </div>
+    </header>
+    <br>
+  <div class="form-container " id="page1">
+    <div class="header-row">Pipeline Infrastructure Limited (PIL)</div>
+    <div class="sub-header main-header">
+      Pipeline Integrity Monthly Report
+    </div>
+    <div class="sub-header sub-header-small" id="reportDisplay">
+      {% if recipt_no and month and year %}
+          {% set month_number = {
+              "January": "01", "February": "02", "March": "03", "April": "04",
+              "May": "05", "June": "06", "July": "07", "August": "08",
+              "September": "09", "October": "10", "November": "11", "December": "12"
+          }[month] %}
+
+          {% set end_day = "30" if month in ["April", "June", "September", "November"] else "31" %}
+          {% if month == "February" %}
+              {% set year_int = year | int %}
+              {% set end_day = "29" if (year_int % 4 == 0 and (year_int % 100 != 0 or year_int % 400 == 0)) else "28" %}
+          {% endif %}
+
+          <div class="text-center my-3">
+              <p><strong>Report No {{ recipt_no }} (01/{{ month_number }}/{{ year }} to {{ end_day }}/{{ month_number }}/{{ year }})</strong></p>
+          </div>
+      {% endif %}
+    </div>
+
+    <table id="editable-table">
+      <thead>
+        <tr>
+          <thead style="background-color: rgb(190, 183, 183);">
+            <tr>
+              <th rowspan="2">Sr.No</th>
+              <th rowspan="2">Index</th>
+              <th rowspan="2">Sheet No</th>
+              <th colspan="3">Distribution</th>
+              <th rowspan="2" class="action-col" style="display:none;">Action</th>
+            </tr>
+            <tr>
+              <th>Name</th>
+              <th>Location</th>
+              <th>Copy(*)</th>
+            </tr>
+          </thead>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Executive Summary</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Cathodic Protection Monitoring Data</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>RoU Issues Statistics</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Pipeline Integrity Index</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Annex I - Integrity Management</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Annex II - Line Walk & Patrolling Status</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Annex III - Public Awareness Program</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>Annex IV - Departmental KPIs</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>Annex V - Gas Analysis Report</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>Annex VI - Guard tracking status</td>
+          <td></td>
+          <td></td>
+          <td> </td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+
+    <!-- /Modify, Save and Add row buttons-->
+    <button class="modify-btn" onclick="modifyRow()">
+      <i class="fas fa-pencil-alt"></i>
+    </button>
+
+
+    <button class="add-row" id="addRowButton"><i class="fas fa-plus"></i></button>
+    <br style="gap: 1px;">
+
+
+    <div class="footer">
+      <div>
+        <strong>Prepared By:</strong><br>
+        <input type="text" value="Pipeline Integrity Group, PIL (O&M)" id="preparedBy"><br>
+      </div>
+      <div>
+        <strong>Issued By:</strong><br>
+        <input type="text" value=" " id="issuedBy"><br>
+      </div>
+      <div>
+        <strong>As on:</strong> <input type="date" value="" id="date"><br>
+        <strong>Issue Date:</strong> <input type="date" value="" id="issueDate"><br>
+        <strong>Sheets: 15</strong readonly> <id="sheets"><br>
+      </div>
+    </div>
+  </div>
+  
+
+<div class="d-flex justify-content-center mt-4" style="gap: 30px; padding-bottom: 3%;">
+  <button id="btnSaveNext" class="btn btn-warning px-4 py-1" style="font-size: 0.9rem; min-width: 120px;">Save to Draft</button>
+  <button id="btnNext" class="btn btn-primary px-4 py-1" style="font-size: 0.9rem; min-width: 120px;">Next</button>
+</div>
+
+
+
+</body>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="/static/javascript/table1.js"></script>
+
+</html>
